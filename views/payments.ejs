@@ -1,0 +1,42 @@
+<%- include('partials/header', { title: 'Payments' }) %>
+
+<section class="payments bg-gray-100 min-h-screen py-12">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Payment Records</h2>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-xl shadow-lg overflow-hidden">
+        <thead class="bg-purple-600 text-white">
+          <tr>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Payment ID</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Parcel ID</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Amount</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Method</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Date</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% if (payments && payments.length > 0) { %>
+            <% payments.forEach(payment => { %>
+              <tr class="hover:bg-gray-100 transition">
+                <td class="px-6 py-4 text-sm text-gray-700"><%= payment.id %></td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= payment.parcelId %></td>
+                <td class="px-6 py-4 text-sm font-semibold text-green-600">$<%= payment.amount.toFixed(2) %></td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= payment.payment_method %></td>
+                <td class="px-6 py-4 text-sm text-gray-500">
+                  <%= payment.payment_date ? payment.payment_date.toDateString() : "N/A" %>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" class="px-6 py-4 text-center text-gray-500">No payment records available.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

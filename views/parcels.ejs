@@ -1,0 +1,44 @@
+<%- include('partials/header', { title: 'Parcels' }) %>
+
+<section class="parcels bg-gray-100 min-h-screen py-12">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Parcel Records</h2>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-xl shadow-lg overflow-hidden">
+        <thead class="bg-indigo-600 text-white">
+          <tr>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Type</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Weight</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Sender</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Receiver</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold uppercase tracking-wider">Date Sent</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% if (parcels && parcels.length > 0) { %>
+            <% parcels.forEach(parcel => { %>
+              <tr class="hover:bg-gray-100 transition">
+                <td class="px-6 py-4 text-sm text-gray-700"><%= parcel.id %></td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= parcel.type %></td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= parcel.weight %> kg</td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= parcel.sender %></td>
+                <td class="px-6 py-4 text-sm text-gray-700"><%= parcel.receiver %></td>
+                <td class="px-6 py-4 text-sm font-semibold text-indigo-600"><%= parcel.status %></td>
+                <td class="px-6 py-4 text-sm text-gray-500"><%= parcel.date_sent.toDateString() %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="7" class="px-6 py-4 text-center text-gray-500">No parcels found.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
